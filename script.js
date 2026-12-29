@@ -127,13 +127,26 @@ function renderHero() {
   }
 }
 
+/* A stat carrying `since` ("YYYY-MM") shows whole years elapsed instead of
+   a hand-written number, so the figure stays true without anyone editing
+   it. The year only ticks over once the anniversary month has arrived. */
+function statFigure(s) {
+  if (!s.since) return String(s.value);
+  const [y, m] = String(s.since).split('-').map(Number);
+  if (!y || !m) return String(s.value != null ? s.value : '');
+  const now = new Date();
+  let years = now.getFullYear() - y;
+  if (now.getMonth() + 1 < m) years -= 1;
+  return `${Math.max(0, years)}+`;
+}
+
 /* ---------- statistics ----------
    The real figure is rendered straight away; the count-up is only an
    enhancement, so a visitor never sees a zero if it doesn't run.      */
 function renderStats() {
   if (!$('#stats')) return;
   $('#stats').innerHTML = C.stats.map((s) => {
-    const num = String(s.value);
+    const num = statFigure(s);
     const digits = num.replace(/\D/g, '');
     const suffix = num.replace(/^\d+/, '');
     return `

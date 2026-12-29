@@ -45,12 +45,17 @@ const CONTENT = {
      Add or edit freely — the row adapts.                           */
   stats: [
     {
-      value: "7+",
+      /* Computed, never written by hand — a fixed figure here goes stale
+         every year and nobody remembers to raise it. `since` is the month
+         the career began: April 2018, Huawei part-time sales (Aseel
+         confirmed 2026-12-30). script.js turns it into whole years and
+         adds the "+", so the card raises itself each April. */
+      since: "2018-04",
       label: "Years of Professional Experience",
       note: "Sales · Leadership · Operations",
     },
     {
-      value: "412+",
+      value: "413+",
       label: "Professional Learning Hours",
       note: "Continuous professional development",
     },
@@ -141,7 +146,7 @@ const CONTENT = {
       website: "https://www.huawei.com",
       logo: "assets/logos/huawei.png",
       role: "Part-Time Sales Representative",
-      period: null, // date not provided
+      period: "2018", // April 2018 — the start of the career (confirmed 2026-12-30)
       points: [
         "Engaged customers directly on the sales floor, understanding their needs before recommending a product.",
         "Built detailed product knowledge across the range and presented features in terms customers cared about.",
